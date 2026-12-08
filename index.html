@@ -33,7 +33,6 @@ h1 em{color:var(--red);display:block;font-size:1.09em;font-weight:500;line-heigh
 a{color:var(--ink);text-underline-offset:4px}
 .actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:22px}
 .rsvp{display:inline-block;background:var(--ink);color:#fff;border-radius:7px;padding:11px 20px;text-decoration:none;font-weight:650}
-.rsvp[aria-disabled=true]{background:#e3e5d9;color:#4c5949}
 .note{font-size:14px;margin:14px 0 0}
 :focus-visible{outline:3px solid #167bc2;outline-offset:3px}
 html[lang=zh-CN] h1 em{font:600 .78em/1.55 Georgia,'Songti SC',serif;letter-spacing:0}
@@ -51,22 +50,14 @@ html[lang=zh-CN] h1 em{font:600 .78em/1.55 Georgia,'Songti SC',serif;letter-spac
 <div><div class="label" data-key="when">When</div><strong data-key="date">Saturday, 30 January 2027</strong><p data-key="time">3:30–6:00 pm · Singapore time</p></div>
 <div><div class="label" data-key="where">Where</div><strong>Kidztropic Cove</strong><p class="address">Annex @ Furama RiverFront, #05-02<br>407 Havelock Road, Singapore 169634</p></div>
 </section>
-<div class="actions"><span class="rsvp" aria-disabled="true" data-key="pending">RSVP opens soon</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Kidztropic+Cove+407+Havelock+Road+Singapore+169634" data-key="map">Get directions ↗</a></div>
+<div class="actions"><a class="rsvp" href="https://docs.google.com/forms/d/e/1FAIpQLSfc0Q1tG-5fWZWxqzvEnbsQ-wHrinYfjmVpnNIi-eUPtK3BOw/viewform" data-key="rsvp">RSVP for your family</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Kidztropic+Cove+407+Havelock+Road+Singapore+169634" data-key="map">Get directions ↗</a></div>
 <p class="note" data-key="socks">Remember to bring grip socks for playtime.</p>
 </main>
 <script>
-const formURL = '';
 const strings = {
-  en:{headline:'is turning one!',intro:'Come play with us and celebrate Ethan’s very first birthday. We’d love to see your family there!',when:'When',date:'Saturday, 30 January 2027',time:'3:30–6:00 pm · Singapore time',where:'Where',pending:'RSVP opens soon',rsvp:'RSVP for your family',map:'Get directions ↗',socks:'Remember to bring grip socks for playtime.',photo:'Ethan smiling at ten months'},
-  zh:{headline:'快满一岁啦！',intro:'想邀请你们一家来陪 Tuatua 过第一个生日。大朋友、小朋友，一起来玩吧！',when:'派对时间',date:'2027 年 1 月 30 日 · 星期六',time:'下午 3:30 至 6:00 · 新加坡时间',where:'派对地点',pending:'报名即将开放',rsvp:'为我们一家报名',map:'查看地图 ↗',socks:'来游乐场玩，记得带上防滑袜哦。',photo:'十个月大的 Ethan 笑着看镜头'}
+  en:{headline:'is turning one!',intro:'Come play with us and celebrate Ethan’s very first birthday. We’d love to see your family there!',when:'When',date:'Saturday, 30 January 2027',time:'3:30–6:00 pm · Singapore time',where:'Where',rsvp:'RSVP for your family',map:'Get directions ↗',socks:'Remember to bring grip socks for playtime.',photo:'Ethan smiling at ten months'},
+  zh:{headline:'快满一岁啦！',intro:'想邀请你们一家来陪 Tuatua 过第一个生日。大朋友、小朋友，一起来玩吧！',when:'派对时间',date:'2027 年 1 月 30 日 · 星期六',time:'下午 3:30 至 6:00 · 新加坡时间',where:'派对地点',rsvp:'为我们一家报名',map:'查看地图 ↗',socks:'来游乐场玩，记得带上防滑袜哦。',photo:'十个月大的 Ethan 笑着看镜头'}
 };
-if (formURL) {
-  const link = document.createElement('a');
-  link.className = 'rsvp';
-  link.href = formURL;
-  link.dataset.key = 'rsvp';
-  document.querySelector('.rsvp').replaceWith(link);
-}
 let language = navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
 function render(lang) {
   language = lang;
